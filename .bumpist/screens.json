@@ -1,0 +1,308 @@
+{
+  "$schema": "https://parksubeom.github.io/bumpist-agents/schemas/workspace/v0.json#/$defs/screens",
+  "profile": "consumer",
+  "theme": "preflight",
+  "screens": [
+    {
+      "id": "landing",
+      "route": "/[locale]",
+      "purpose": "업로드 직전의 크리에이터가 무엇을 검사해 주는지 실제 검사 화면으로 보고 출시 알림을 신청하는 화면이에요. /ko, /ja, /en이 같은 구성이에요.",
+      "blocks": [
+        "상단 고정 막대: 로고와 서비스 이름, '출시 준비 중' 배지, 페이지 안 이동 링크 3개(검사 항목, 작동 방식, 자주 묻는 질문), 언어 선택, 작은 '출시 알림 받기' 버튼. 휴대폰에서는 이동 링크와 작은 버튼을 숨긴다",
+        "첫 화면: 두 줄 제목, 설명 한 줄, 이메일 신청 폼(이메일 칸과 버튼을 한 줄에, 휴대폰은 두 줄), 개인정보 안내 한 줄과 링크",
+        "이미 신청한 브라우저: 신청 폼 자리에 '이미 신청했어요' 안내와 신청 내용 보기 링크",
+        "제품 화면: 결함을 넣은 60초 합성 영상을 실제 검사기로 검사한 결과를 앱 화면으로 보여 준다. 위 막대에 파일 정보, '확인할 곳 4개' 배지, '내 영상으로 검사 · 준비 중' 버튼. 가운데 타임라인에 0~60초 눈금, 화면 썸네일 30장, 소리 파형, 문제 구간 4곳과 번호, 26.5초 재생 위치. 아래에 26.5초 미리보기와 검사 결과 6줄(통과 2, 확인 필요 4). 휴대폰에서는 미리보기를 숨긴다",
+        "파일 놓기: 파일을 끌고 오면 제품 화면 위에 점선 테두리와 안내가 겹쳐 뜬다. 파일을 놓거나 '내 영상으로 검사'를 누르면 /[locale]/try로 간다. 파일 내용은 읽지 않는다",
+        "제품 화면 아래: 합성 영상으로 만든 결과라는 출처 한 줄",
+        "검사 항목(#checks): 제목, 설명 한 줄, 6줄 목록. 줄마다 왼쪽 그림(길이 막대, 빈 소리 트랙, 검은 프레임, 같은 프레임, 끊긴 파형, 최대치에 닿은 파형), 가운데 이름과 설명, 오른쪽 '기준'",
+        "작동 방식(#how, 회색 띠): 제목, 설명, 3단계 목록. 오른쪽 카드에 60초 영상 검사 시간 표(Chrome, Edge, Firefox)와 출처",
+        "'검사 못 함' 안내: 제목과 설명. 오른쪽 카드에 0일차 시험에서 Firefox 142가 HEVC 영상을 검사한 결과 3줄(통과, 검사 못 함, 확인 필요)과 출처",
+        "자주 묻는 질문(#faq, 회색 띠): 질문 5개와 답",
+        "마지막 신청 띠: 제목과 첫 화면과 같은 신청 폼",
+        "하단: 서비스 이름, 개인정보 안내 링크, 언어 선택, 화면 예시 출처 한 줄"
+      ],
+      "components": [
+        "Field",
+        "Input",
+        "Button",
+        "Badge",
+        "Card",
+        "Select",
+        "Toast"
+      ],
+      "states": [
+        "ready",
+        "loading",
+        "error"
+      ],
+      "copy": {
+        "brand": "쇼츠 프리플라이트",
+        "status.badge": "출시 준비 중",
+        "nav.label": "페이지 안 이동",
+        "nav.checks": "검사 항목",
+        "nav.how": "작동 방식",
+        "nav.faq": "자주 묻는 질문",
+        "nav.cta": "출시 알림 받기",
+        "lang.label": "언어",
+        "lang.ko": "한국어",
+        "lang.ja": "日本語",
+        "lang.en": "English",
+        "hero.title": "쇼츠 업로드 전 검사. 검은 화면, 소리 빠짐, 멈춘 화면",
+        "hero.body": "브라우저 안에서 검사해요. 파일은 서버로 가지 않아요.",
+        "form.email.label": "이메일",
+        "form.email.placeholder": "you@example.com",
+        "form.submit": "출시 알림 받기",
+        "form.submitting": "신청하는 중",
+        "form.privacy": "출시 알림용으로 이메일, 언어, 들어온 경로를 저장해요. 출시 메일을 보내고 30일 뒤 지워요.",
+        "form.privacy.link": "개인정보 안내",
+        "form.error.email": "이메일 형식이 아니에요. @가 들어간 주소를 적어 주세요.",
+        "form.error.captcha": "봇 확인 실패. 확인 상자를 다시 눌러 주세요.",
+        "form.error.network": "저장 실패. 인터넷 연결을 확인하고 다시 눌러 주세요.",
+        "form.already": "이미 신청한 브라우저예요.",
+        "form.already.link": "신청 내용 보기",
+        "demo.label": "검사 결과 예시: 결함 4개를 넣은 60초 합성 영상",
+        "demo.file": "demo_60s.mp4",
+        "demo.meta": "1:00 · 720×1280 · H.264 · AAC",
+        "demo.count": "확인할 곳 4개",
+        "demo.try": "내 영상으로 검사",
+        "demo.try.badge": "준비 중",
+        "demo.lane.video": "화면",
+        "demo.lane.audio": "소리",
+        "demo.ruler.start": "0초",
+        "demo.ruler.end": "60초",
+        "demo.wave.label": "소리 파형. 40~43초 무음, 50초 부근 최대치 도달",
+        "demo.frame.tag": "26.5초 · 멈춘 화면",
+        "demo.frame.alt": "26.5초 화면. 25.1초부터 같은 화면",
+        "demo.results.title": "검사 결과",
+        "demo.results.meta": "3.3초 · 프레임 601장 확인",
+        "demo.status.pass": "통과",
+        "demo.status.issue": "확인 필요",
+        "demo.status.skip": "검사 못 함",
+        "demo.row.format": "길이와 비율",
+        "demo.row.format.value": "60.0초 · 9:16 세로",
+        "demo.row.audio": "오디오 트랙",
+        "demo.row.audio.value": "AAC · 48kHz · 스테레오",
+        "demo.row.black": "검은 화면",
+        "demo.row.black.value": "10.0~13.0초",
+        "demo.row.freeze": "멈춘 화면",
+        "demo.row.freeze.value": "25.1~28.0초",
+        "demo.row.silence": "소리 끊김",
+        "demo.row.silence.value": "40.0~43.0초",
+        "demo.row.clipping": "소리 찢어짐",
+        "demo.row.clipping.value": "50.0~50.6초 · 샘플 475개",
+        "demo.note": "결함 4개를 넣은 60초 합성 영상의 실제 검사 결과. 검사 시간은 Windows PC 1대, Chrome 기준.",
+        "drop.title": "놓으면 출시 알림 신청으로 이동",
+        "drop.body": "아직 검사하지 않아요. 파일은 열지 않아요.",
+        "checks.title": "검사 항목 6가지",
+        "checks.body": "영상 처음부터 끝까지 확인해요. 판단 기준은 오른쪽에 적었어요.",
+        "checks.criterion": "기준",
+        "checks.format.title": "길이와 비율",
+        "checks.format.body": "3분 초과 여부와 화면 비율",
+        "checks.format.criterion": "3분 이하, 세로 또는 정사각형. YouTube 쇼츠 도움말 기준",
+        "checks.format.visual": "쇼츠 최대 길이",
+        "checks.noaudio.title": "오디오 트랙 없음",
+        "checks.noaudio.body": "소리 트랙이 빠진 파일",
+        "checks.noaudio.criterion": "파일 안 오디오 트랙이 0개",
+        "checks.black.title": "검은 화면",
+        "checks.black.body": "2초 넘게 이어지는 검은 화면",
+        "checks.black.criterion": "화면의 98% 이상이 어두운 상태가 2초 이상",
+        "checks.freeze.title": "멈춘 화면",
+        "checks.freeze.body": "2초 넘게 멈춘 화면",
+        "checks.freeze.criterion": "0.1초 간격 비교에서 바뀐 화소 0.05% 이하가 2초 이상",
+        "checks.silence.title": "소리 끊김",
+        "checks.silence.body": "2초 넘게 소리가 없는 구간",
+        "checks.silence.criterion": "-60dB 아래가 2초 이상",
+        "checks.clipping.title": "소리 찢어짐",
+        "checks.clipping.body": "최대치에 닿아 찢어진 소리",
+        "checks.clipping.criterion": "최대치(0dBFS)에 닿은 샘플이 1개 이상",
+        "how.title": "브라우저 안에서 하는 검사",
+        "how.body": "영상과 파일 이름은 저장하지 않아요.",
+        "how.step1.title": "파일 놓기",
+        "how.step1.body": "파일은 내 컴퓨터에 그대로 있어요.",
+        "how.step2.title": "브라우저가 읽기",
+        "how.step2.body": "브라우저 내장 WebCodecs로 화면과 소리를 꺼내요.",
+        "how.step3.title": "항목별 검사",
+        "how.step3.body": "화면은 0.1초, 소리는 0.05초 단위로 봐요.",
+        "how.timing.title": "60초 영상 검사 시간",
+        "how.timing.sub": "0일차 시험 · 720×1280 합성 영상",
+        "how.timing.chrome": "1.9~5.3초",
+        "how.timing.edge": "2.3~3.1초",
+        "how.timing.firefox": "5.9~8.3초",
+        "how.timing.note": "Windows PC 1대 기준. 기기와 파일에 따라 달라요.",
+        "honest.title": "못 읽은 항목은 '검사 못 함'",
+        "honest.body": "읽지 못한 항목을 통과로 표시하지 않아요.",
+        "honest.file": "main-hevc.mp4",
+        "honest.browser": "Firefox 142",
+        "honest.row.format.value": "60.0초 · 9:16 세로",
+        "honest.row.video": "화면 검사",
+        "honest.row.video.reason": "이 브라우저가 HEVC 영상을 못 읽어요",
+        "honest.row.audio": "소리 검사",
+        "honest.row.audio.value": "끊김 40.0~43.0초 · 찢어짐 50.0~51.0초",
+        "honest.note": "0일차 시험, Firefox 142에서 HEVC 영상을 검사한 결과. 화면은 못 읽었고 소리는 끝까지 검사했어요.",
+        "faq.title": "자주 묻는 질문",
+        "faq.q1": "언제 나오나요?",
+        "faq.a1": "만드는 중이에요. 출시되면 신청한 메일로 알려요.",
+        "faq.q2": "어떤 파일을 읽나요?",
+        "faq.a2": "시험에서 MP4, MOV, WebM을 읽었어요. H.264·VP9 영상과 AAC·Opus 소리는 Chrome, Edge, Firefox에서 모두 읽었어요. HEVC 영상은 Chrome과 Edge만 읽었어요.",
+        "faq.q3": "휴대폰에서도 되나요?",
+        "faq.a3": "iPhone Safari와 Android Chrome은 아직 시험 전이에요. 출시 전에 시험할 예정이에요.",
+        "faq.q4": "영상이 서버로 가나요?",
+        "faq.a4": "아니요. 브라우저가 파일을 읽고 검사해요. 영상과 파일 이름은 저장하지 않아요.",
+        "faq.q5": "신청은 어떻게 취소하나요?",
+        "faq.a5": "신청한 브라우저에서 '신청 내용 보기'를 열고 '신청 취소'를 누르면 바로 지워져요.",
+        "close.title": "출시 알림 신청",
+        "footer.privacy": "개인정보 안내",
+        "footer.provenance": "화면 예시는 모두 합성 영상으로 만들었어요."
+      },
+      "entities": [
+        "waitlist_signup"
+      ]
+    },
+    {
+      "id": "try",
+      "route": "/[locale]/try",
+      "purpose": "파일을 놓거나 '영상 검사해 보기'를 누른 방문자에게 아직 만드는 중이라고 알리고 출시 알림을 받는 화면이에요. 이 경로의 방문 수로 파일 놓는 칸을 써 본 횟수를 세요.",
+      "blocks": [
+        "상단: 서비스 이름, 언어 전환",
+        "안내: '준비 중' 표시, 만드는 중이라는 제목. 파일을 놓아서 들어왔을 때만 파일을 열지 않았다는 문장을 보여 준다",
+        "신청: 소개 페이지와 같은 이메일 신청 폼과 개인정보 안내",
+        "이미 신청한 브라우저: '이미 신청했어요' 안내와 신청 내용 보기 링크",
+        "아래: 소개로 돌아가기 링크"
+      ],
+      "components": [
+        "Field",
+        "Input",
+        "Button",
+        "Card",
+        "Badge",
+        "Toast"
+      ],
+      "states": [
+        "ready",
+        "loading",
+        "error"
+      ],
+      "copy": {
+        "try.badge": "준비 중",
+        "try.title": "검사 기능 준비 중",
+        "try.file": "놓은 파일은 열지 않았고 저장하지 않았어요.",
+        "try.body": "출시되면 메일로 알려요.",
+        "form.email.label": "이메일",
+        "form.email.placeholder": "you@example.com",
+        "form.submit": "출시 알림 받기",
+        "form.submitting": "신청하는 중",
+        "form.privacy": "출시 알림용으로 이메일, 언어, 들어온 경로를 저장해요. 출시 메일을 보내고 30일 뒤 지워요.",
+        "form.privacy.link": "개인정보 안내",
+        "form.error.email": "이메일 형식이 아니에요. @가 들어간 주소를 적어 주세요.",
+        "form.error.captcha": "봇 확인 실패. 확인 상자를 다시 눌러 주세요.",
+        "form.error.network": "저장 실패. 인터넷 연결을 확인하고 다시 눌러 주세요.",
+        "form.already": "이미 신청한 브라우저예요.",
+        "form.already.link": "신청 내용 보기",
+        "back": "소개로"
+      },
+      "entities": [
+        "waitlist_signup"
+      ]
+    },
+    {
+      "id": "signup-done",
+      "route": "/[locale]/done",
+      "purpose": "신청을 확인하고, 유료 일괄 검사에 관심을 표시하거나 신청을 취소하는 화면이에요.",
+      "blocks": [
+        "상단: 서비스 이름, 언어 전환",
+        "확인: 신청 완료 제목과 신청한 이메일",
+        "관심 표시: 여러 파일 한 번에 검사(유료 예정) 설명과 '관심 있어요' 버튼, 누른 뒤에는 확인 문구",
+        "아래: 신청 취소 버튼(확인 창을 거쳐 지움), 소개로 돌아가기 링크"
+      ],
+      "components": [
+        "Card",
+        "Button",
+        "Dialog",
+        "Toast",
+        "EmptyState",
+        "ErrorState",
+        "Skeleton"
+      ],
+      "states": [
+        "ready",
+        "loading",
+        "empty",
+        "error"
+      ],
+      "copy": {
+        "done.title": "신청 완료",
+        "done.body": "{email}로 출시 소식을 보내요.",
+        "interest.title": "여러 파일 한 번에 검사 (유료 예정)",
+        "interest.body": "유료 기능으로 만들지 정하는 중이에요. 필요하면 눌러 주세요.",
+        "interest.button": "관심 있어요",
+        "interest.done": "저장했어요. 준비되면 같이 알려요.",
+        "interest.error": "저장 실패. 다시 눌러 주세요.",
+        "cancel.button": "신청 취소",
+        "cancel.dialog.title": "신청을 취소할까요?",
+        "cancel.dialog.body": "저장한 정보를 모두 바로 지워요. 되돌릴 수 없어요.",
+        "cancel.dialog.confirm": "취소하고 지우기",
+        "cancel.dialog.keep": "그대로 두기",
+        "cancel.done": "신청을 취소하고 정보를 지웠어요.",
+        "cancel.error": "지우지 못했어요. 잠시 뒤 다시 눌러 주세요.",
+        "empty.title": "이 브라우저의 신청 기록 없음",
+        "empty.body": "다른 브라우저에서 신청했다면 그 브라우저로 열어 주세요.",
+        "empty.action": "출시 알림 신청",
+        "error.title": "신청 내용을 불러오지 못했어요",
+        "error.body": "인터넷 연결을 확인하고 다시 시도해 주세요.",
+        "error.retry": "다시 불러오기",
+        "back": "소개로"
+      },
+      "entities": [
+        "waitlist_signup"
+      ]
+    },
+    {
+      "id": "privacy",
+      "route": "/[locale]/privacy",
+      "purpose": "무엇을 저장하고, 어디에 쓰고, 언제 지우는지 알려 주는 화면이에요.",
+      "blocks": [
+        "상단: 서비스 이름, 언어 전환",
+        "본문: 저장하는 것, 쓰는 곳, 보관 기간, 지우는 법, 방문 기록, 놓은 파일",
+        "아래: 소개로 돌아가기 링크"
+      ],
+      "components": [
+        "Card"
+      ],
+      "states": [
+        "ready"
+      ],
+      "copy": {
+        "title": "개인정보 안내",
+        "items": "저장 항목: 이메일, 언어, 유료 기능 관심 여부, 들어온 경로",
+        "purpose": "용도: 출시 알림 메일 발송",
+        "retention": "보관 기간: 출시 메일 발송 후 30일",
+        "delete": "지우는 법: 신청한 브라우저에서 '신청 내용 보기'를 열고 '신청 취소'를 누르면 바로 지워져요.",
+        "analytics": "방문 기록: 페이지별 방문 수를 Vercel Web Analytics로 집계",
+        "file": "놓은 파일: 열지 않고 저장하지 않음",
+        "back": "소개로"
+      },
+      "entities": []
+    },
+    {
+      "id": "not-found",
+      "route": "/404",
+      "purpose": "없는 주소로 들어온 사람을 소개 페이지로 돌려보내는 화면이에요.",
+      "blocks": [
+        "가운데: 찾을 수 없다는 안내와 소개로 가는 버튼"
+      ],
+      "components": [
+        "ErrorState",
+        "Button"
+      ],
+      "states": [
+        "ready"
+      ],
+      "copy": {
+        "title": "페이지 없음",
+        "body": "주소가 바뀌었거나 없는 페이지예요.",
+        "action": "소개로 가기"
+      },
+      "entities": []
+    }
+  ]
+}

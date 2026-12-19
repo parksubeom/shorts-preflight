@@ -1,0 +1,610 @@
+{
+  "$schema": "https://parksubeom.github.io/bumpist-agents/schemas/workspace/v0.json#/$defs/decisions",
+  "decisions": [
+    {
+      "id": "start-guide",
+      "stage": "brief",
+      "question": "진행할 때 기술 용어와 기술 선택까지 같이 보여 드릴까요?",
+      "options": [
+        "네, 기술 선택도 같이 보고 싶어요 (추천)",
+        "아니요, 쉬운 말로 진행"
+      ],
+      "choice": "네, 기술 선택도 같이 보고 싶어요 (추천)",
+      "by": "Bumpist",
+      "at": "2026-12-17T15:22:03Z"
+    },
+    {
+      "id": "start-name",
+      "stage": "brief",
+      "question": "승인과 결정 기록에 남길 이름을 골라 주세요.",
+      "options": [
+        "Bumpist",
+        "수범"
+      ],
+      "choice": "Bumpist",
+      "by": "Bumpist",
+      "at": "2026-12-17T15:22:03Z"
+    },
+    {
+      "id": "brief-signup-target",
+      "stage": "brief",
+      "question": "언어별 소개 페이지에서 방문 대비 출시 알림 신청이 몇 % 나오면 수요가 있다고 볼까요?",
+      "options": [
+        "방문 100명당 5명 이상 (추천)",
+        "방문 100명당 10명 이상",
+        "방문 100명당 2명 이상"
+      ],
+      "choice": "방문 100명당 5명 이상 (추천)",
+      "by": "Bumpist",
+      "at": "2026-12-17T15:23:33Z"
+    },
+    {
+      "id": "brief-window",
+      "stage": "brief",
+      "question": "공개 후 며칠 동안 모인 숫자로 판단할까요?",
+      "options": [
+        "7일 (추천)",
+        "14일"
+      ],
+      "choice": "7일 (추천)",
+      "by": "Bumpist",
+      "at": "2026-12-17T15:23:33Z"
+    },
+    {
+      "id": "brief-interest-target",
+      "stage": "brief",
+      "question": "여러 파일 한 번에 검사(유료 예정) 관심 버튼은 어떻게 판단할까요?",
+      "options": [
+        "알림 신청자 중 30% 이상 클릭 (추천)",
+        "기준 없이 기록만",
+        "알림 신청자 중 50% 이상 클릭"
+      ],
+      "choice": "알림 신청자 중 30% 이상 클릭 (추천)",
+      "by": "Bumpist",
+      "at": "2026-12-17T15:23:33Z"
+    },
+    {
+      "id": "brief-min-sample",
+      "stage": "brief",
+      "question": "방문이 적은 언어는 어떻게 판단할까요?",
+      "options": [
+        "7일 방문 50명 미만이면 판단 보류"
+      ],
+      "choice": "7일 방문 50명 미만이면 판단 보류",
+      "by": "pipeline",
+      "why": "방문이 적으면 신청 몇 건으로 비율이 크게 흔들린다. 계획의 H4(언어별 수요)를 비교하려면 언어마다 최소 표본이 필요하다",
+      "at": "2026-12-17T15:23:33Z"
+    },
+    {
+      "id": "spec-pageview-store",
+      "stage": "spec",
+      "question": "언어별 방문 수(page_view)는 어디에 기록할까요?",
+      "options": [
+        "Vercel Web Analytics (추천)",
+        "서버가 Supabase에 직접 기록"
+      ],
+      "choice": "Vercel Web Analytics (추천)",
+      "by": "Bumpist",
+      "at": "2026-12-17T15:29:02Z"
+    },
+    {
+      "id": "spec-interest-placement",
+      "stage": "spec",
+      "question": "여러 파일 한 번에 검사(유료 예정) 관심 버튼은 어디에 둘까요?",
+      "options": [
+        "신청 완료 화면의 버튼 (추천)",
+        "신청 폼의 체크박스"
+      ],
+      "choice": "신청 완료 화면의 버튼 (추천)",
+      "by": "Bumpist",
+      "at": "2026-12-17T15:29:02Z"
+    },
+    {
+      "id": "spec-email-retention",
+      "stage": "spec",
+      "question": "수집한 이메일은 얼마나 보관할까요?",
+      "options": [
+        "출시 메일 발송 후 30일 뒤 삭제 (추천)",
+        "1년 보관, 다음 소식도 보냄"
+      ],
+      "choice": "출시 메일 발송 후 30일 뒤 삭제 (추천)",
+      "by": "Bumpist",
+      "at": "2026-12-17T15:29:02Z"
+    },
+    {
+      "id": "spec-anonymous-signin",
+      "stage": "spec",
+      "question": "로그인하지 않는 방문자의 신청은 어떻게 저장할까요?",
+      "options": [
+        "Supabase 익명 로그인으로 user_id를 받아 C6 소유자 규칙 사용"
+      ],
+      "choice": "Supabase 익명 로그인으로 user_id를 받아 C6 소유자 규칙 사용",
+      "by": "pipeline",
+      "why": "C6는 익명 쓰기 권한이 없다(c6-to-sql.mjs public은 read만). 승인된 계획의 기술 결정",
+      "at": "2026-12-17T15:29:02Z"
+    },
+    {
+      "id": "spec-no-custom-events",
+      "stage": "spec",
+      "question": "관심 버튼과 신청은 어떤 이벤트로 잴까요?",
+      "options": [
+        "waitlist_signup 행과 batch_interest 필드로 잰다"
+      ],
+      "choice": "waitlist_signup 행과 batch_interest 필드로 잰다",
+      "by": "pipeline",
+      "why": "Vercel 사용자 정의 이벤트는 Pro 요금제부터라 Hobby에서 못 쓴다",
+      "at": "2026-12-17T15:29:02Z"
+    },
+    {
+      "id": "design-profile",
+      "stage": "design",
+      "question": "소개 페이지는 주로 어디서 볼까요?",
+      "options": [
+        "휴대폰 (소비자형) (추천)",
+        "컴퓨터로 일하는 화면 (작업 공간형)"
+      ],
+      "choice": "휴대폰 (소비자형) (추천)",
+      "by": "Bumpist",
+      "at": "2026-12-17T15:40:41Z"
+    },
+    {
+      "id": "design-theme",
+      "stage": "design",
+      "question": "색은 어떻게 할까요?",
+      "options": [
+        "기본 색 그대로 (추천)",
+        "우리 브랜드 색으로",
+        "참고할 이미지나 사이트가 있어요"
+      ],
+      "choice": "기본 색 그대로 (추천)",
+      "by": "Bumpist",
+      "at": "2026-12-17T15:40:41Z"
+    },
+    {
+      "id": "design-voice",
+      "stage": "design",
+      "question": "화면 문구의 말투는 어떻게 할까요?",
+      "options": [
+        "친근한 해요체 (추천)",
+        "짧고 담백하게",
+        "정중한 합니다체"
+      ],
+      "choice": "친근한 해요체 (추천)",
+      "by": "Bumpist",
+      "at": "2026-12-17T15:40:41Z"
+    },
+    {
+      "id": "design-catalog",
+      "stage": "design",
+      "question": "화면에 쓸 컴포넌트 목록은 어디 것을 쓸까요?",
+      "options": [
+        "@bumpist/ui catalog 0.1.0 (bumpist-design d070960)"
+      ],
+      "choice": "@bumpist/ui catalog 0.1.0 (bumpist-design d070960)",
+      "by": "pipeline",
+      "why": "내려받은 bumpist-design에 @bumpist/ui catalog가 있다. 4단계에서 같은 버전을 설치한다",
+      "at": "2026-12-17T15:40:41Z"
+    },
+    {
+      "id": "design-no-signin",
+      "stage": "design",
+      "question": "로그인 화면(/sign-in)을 만들까요?",
+      "options": [
+        "만들지 않음"
+      ],
+      "choice": "만들지 않음",
+      "by": "pipeline",
+      "why": "신청을 저장할 때 Supabase 익명 로그인으로 user_id를 받는다(spec-anonymous-signin). 사람이 로그인하는 화면이 없다",
+      "at": "2026-12-17T15:40:41Z"
+    },
+    {
+      "id": "design-landing-structure",
+      "stage": "design",
+      "question": "소개 페이지 첫 화면은 어떤 구성으로 할까요?",
+      "options": [
+        "파일 놓는 칸이 먼저",
+        "브라우저 안에서 끝난다",
+        "검사 결과가 첫 화면"
+      ],
+      "choice": "파일 놓는 칸이 먼저",
+      "by": "Bumpist",
+      "at": "2026-12-17T15:40:41Z"
+    },
+    {
+      "id": "design-example-source",
+      "stage": "design",
+      "question": "결과 예시는 어떤 영상으로 만들까요?",
+      "options": [
+        "합성 시험 영상 결과 (추천)",
+        "실제 휴대폰 영상 결과"
+      ],
+      "choice": "합성 시험 영상 결과 (추천)",
+      "by": "Bumpist",
+      "at": "2026-12-17T15:40:41Z"
+    },
+    {
+      "id": "design-drop-measure",
+      "stage": "design",
+      "question": "파일 놓는 칸을 써 본 횟수는 어떻게 셀까요?",
+      "options": [
+        "놓거나 버튼을 누르면 /[locale]/try로 이동하고 그 경로의 방문 수로 센다"
+      ],
+      "choice": "놓거나 버튼을 누르면 /[locale]/try로 이동하고 그 경로의 방문 수로 센다",
+      "by": "pipeline",
+      "why": "Vercel 사용자 정의 이벤트는 Pro 요금제부터다(spec-no-custom-events). 경로 방문 수는 무료 요금제에서 세고 DB 쓰기가 없다. 파일 내용은 읽지 않는다",
+      "at": "2026-12-17T15:40:41Z"
+    },
+    {
+      "id": "design-review-1",
+      "stage": "design",
+      "question": "화면 설계를 이대로 승인할까요?",
+      "options": [
+        "이대로 좋아요 (추천)",
+        "화면을 바꾸고 싶어요",
+        "색이나 말투를 바꾸고 싶어요"
+      ],
+      "choice": "화면을 바꾸고 싶어요",
+      "by": "Bumpist",
+      "at": "2026-12-17T16:05:33Z"
+    },
+    {
+      "id": "design-reference",
+      "stage": "design",
+      "question": "어느 서비스 옆에 놓여도 어색하지 않은 수준으로 맞출까요?",
+      "options": [
+        "Linear · Vercel",
+        "Stripe",
+        "토스 · 토스페이먼츠",
+        "Descript · Frame.io"
+      ],
+      "choice": "토스 · 토스페이먼츠, Descript · Frame.io",
+      "by": "Bumpist",
+      "at": "2026-12-17T16:05:33Z"
+    },
+    {
+      "id": "design-theme-v2",
+      "stage": "design",
+      "supersedes": "design-theme",
+      "question": "색은 어떻게 할까요?",
+      "options": [
+        "preflight 테마 (primary 파랑, accent 빨강)"
+      ],
+      "choice": "preflight 테마 (primary 파랑, accent 빨강)",
+      "by": "pipeline",
+      "why": "paper 테마는 UI-010 때문에 통과 색이 남색, 문제 색이 자주와 포도주색으로 나왔다. 검사 결과에서 통과와 문제를 바로 가르도록 primary를 파랑, accent를 빨강으로 바꿨다. bumpist-design 게이트 통과(대비 22쌍, UI-003/005/010). design-reference의 완성도에 맞추려는 변경이다",
+      "at": "2026-12-17T16:05:33Z"
+    },
+    {
+      "id": "design-landing-structure-v2",
+      "stage": "design",
+      "supersedes": "design-landing-structure",
+      "question": "소개 페이지 첫 화면은 어떤 구성으로 할까요?",
+      "options": [
+        "제목과 신청 폼 아래에 실제 검사 결과 제품 화면을 두고, 제품 화면 전체를 파일 놓는 곳으로 쓴다"
+      ],
+      "choice": "제목과 신청 폼 아래에 실제 검사 결과 제품 화면을 두고, 제품 화면 전체를 파일 놓는 곳으로 쓴다",
+      "by": "pipeline",
+      "why": "사람이 '실제 엔터프라이즈급 기업들의 서비스처럼'을 요청했고 design-reference를 골랐다. 기준 서비스들은 첫 화면에 제품 화면을 둔다. '파일 놓는 칸이 먼저'는 제품 화면이 끌어 놓기를 받고 '내 영상으로 검사' 버튼이 /[locale]/try로 가는 방식으로 남겼다(design-drop-measure 그대로)",
+      "at": "2026-12-17T16:05:33Z"
+    },
+    {
+      "id": "design-honest-example",
+      "stage": "design",
+      "question": "'검사 못 함' 예시에는 어떤 결과를 쓸까요?",
+      "options": [
+        "0일차 시험에서 Firefox 142가 main-hevc.mp4를 검사한 실제 결과"
+      ],
+      "choice": "0일차 시험에서 Firefox 142가 main-hevc.mp4를 검사한 실제 결과",
+      "by": "pipeline",
+      "why": "첫 초안은 소리 검사를 '통과'로 적었다. results.json의 실제 결과는 화면 cannot-decode, 소리는 끊김 40~43초와 찢어짐 50~51초였다. 시험 결과와 다른 내용을 보여 주지 않는다",
+      "at": "2026-12-17T16:05:33Z"
+    },
+    {
+      "id": "design-review-2",
+      "stage": "design",
+      "question": "소개 페이지 새 시안을 이대로 승인할까요?",
+      "options": [
+        "이대로 좋아요 (추천)",
+        "화면을 바꾸고 싶어요",
+        "색이나 말투를 바꾸고 싶어요"
+      ],
+      "choice": "색이나 말투를 바꾸고 싶어요",
+      "by": "Bumpist",
+      "at": "2026-12-17T23:59:43Z"
+    },
+    {
+      "id": "design-mode",
+      "stage": "design",
+      "question": "소개 페이지의 색을 어떻게 바꿀까요?",
+      "options": [
+        "색은 지금 그대로",
+        "어두운 화면",
+        "더 차분한 색",
+        "브랜드 색을 알려 줄게요"
+      ],
+      "choice": "어두운 화면",
+      "by": "Bumpist",
+      "at": "2026-12-18T00:04:15Z"
+    },
+    {
+      "id": "design-voice-v2",
+      "stage": "design",
+      "supersedes": "design-voice",
+      "question": "화면 문구의 말투는 어떻게 바꿀까요?",
+      "options": [
+        "말투는 지금 그대로",
+        "정중한 합니다체",
+        "짧고 담백하게"
+      ],
+      "choice": "짧고 담백하게",
+      "by": "Bumpist",
+      "at": "2026-12-18T00:04:15Z"
+    },
+    {
+      "id": "design-privacy-copy",
+      "stage": "design",
+      "question": "신청 폼 아래 개인정보 한 줄에 무엇을 적을까요?",
+      "options": [
+        "저장하는 항목을 데이터 모델과 같게 적는다(이메일, 언어, 들어온 경로)"
+      ],
+      "choice": "저장하는 항목을 데이터 모델과 같게 적는다(이메일, 언어, 들어온 경로)",
+      "by": "pipeline",
+      "why": "waitlist_signup은 신청할 때 email, locale, source를 저장한다. 이전 문구는 '이메일과 언어'만 적어 source가 빠져 있었다. 신청 취소 확인 창도 '저장한 정보를 모두 지워요'로 바꿨다",
+      "at": "2026-12-18T00:04:15Z"
+    },
+    {
+      "id": "design-review-3",
+      "stage": "design",
+      "question": "어두운 화면과 짧고 담백한 말투를 적용한 시안을 이대로 승인할까요?",
+      "options": [
+        "이대로 좋아요 (추천)",
+        "화면을 바꾸고 싶어요",
+        "색이나 말투를 더 바꾸고 싶어요"
+      ],
+      "choice": "이대로 좋아요 (추천)",
+      "by": "Bumpist",
+      "at": "2026-12-19T05:09:52Z"
+    },
+    {
+      "id": "scaffold-name",
+      "stage": "scaffold",
+      "question": "프로젝트와 저장소의 영어 이름",
+      "options": [
+        "shorts-preflight (추천)",
+        "preflight"
+      ],
+      "choice": "shorts-preflight (추천)",
+      "at": "2026-12-19T05:27:06Z",
+      "by": "Bumpist"
+    },
+    {
+      "id": "scaffold-data",
+      "stage": "scaffold",
+      "question": "출시 알림 신청을 어디에 저장할까요?",
+      "options": [
+        "Supabase에 연결 (추천)",
+        "우선 미리보기용 데이터로 화면부터"
+      ],
+      "choice": "Supabase에 연결 (추천)",
+      "at": "2026-12-19T05:27:06Z",
+      "by": "Bumpist"
+    },
+    {
+      "id": "scaffold-languages",
+      "stage": "scaffold",
+      "question": "화면 언어",
+      "options": [
+        "한국어, 일본어, 영어 (추천)",
+        "한국어만"
+      ],
+      "choice": "한국어, 일본어, 영어 (추천)",
+      "at": "2026-12-19T05:27:06Z",
+      "by": "Bumpist"
+    },
+    {
+      "id": "scaffold-repository",
+      "stage": "scaffold",
+      "question": "코드는 어디에 보관할까요?",
+      "options": [
+        "GitHub에 비공개 저장소 만들기 (추천)",
+        "GitHub에 공개 저장소 만들기",
+        "지금은 이 컴퓨터에만"
+      ],
+      "choice": "GitHub에 공개 저장소 만들기",
+      "at": "2026-12-19T05:27:06Z",
+      "by": "Bumpist"
+    },
+    {
+      "id": "scaffold-sources",
+      "stage": "scaffold",
+      "question": "규칙과 템플릿, 토큰은 어느 버전에서 가져왔나요?",
+      "options": [
+        "bumpist-code cdf7d0f, bumpist-design d070960(테마 preflight)"
+      ],
+      "choice": "bumpist-code cdf7d0f, bumpist-design d070960(테마 preflight)",
+      "by": "pipeline",
+      "why": ".bumpist/.cache/bumpist-code의 커밋과 .bumpist/tokens/SOURCE",
+      "at": "2026-12-19T05:40:43Z"
+    },
+    {
+      "id": "scaffold-components",
+      "stage": "scaffold",
+      "question": "기본 컴포넌트는 어디서 가져오나요?",
+      "options": [
+        "@bumpist/ui 0.1.0을 설치해 import"
+      ],
+      "choice": "@bumpist/ui 0.1.0을 설치해 import",
+      "by": "pipeline",
+      "why": "bumpist-design catalog. npm에 0.1.0이 있어서 앱 안에 따로 만들지 않았다",
+      "at": "2026-12-19T05:40:43Z"
+    },
+    {
+      "id": "scaffold-root-gates",
+      "stage": "scaffold",
+      "question": "품질 게이트 설정은 어떻게 넣었나요?",
+      "options": [
+        "templates/root의 .oxlintrc.json, .prettierrc.json, .prettierignore, .lintstagedrc.json, .npmrc, commitlint.config.ts, husky 훅 3개를 복사"
+      ],
+      "choice": "templates/root의 .oxlintrc.json, .prettierrc.json, .prettierignore, .lintstagedrc.json, .npmrc, commitlint.config.ts, husky 훅 3개를 복사",
+      "by": "pipeline",
+      "why": "Next 부트스트랩 7단계가 커밋 1회로 husky 동작을 확인하라고 하고, eslint.config.ts가 .oxlintrc.json을 읽는다. 단일 앱이라 turbo.json, pnpm-workspace.yaml은 넣지 않았다. .size-limit.json은 Vite dist 경로(apps/*/dist)를 보므로 Next 빌드에 맞지 않아 뺐다",
+      "at": "2026-12-19T05:40:43Z"
+    },
+    {
+      "id": "scaffold-proxy",
+      "stage": "scaffold",
+      "question": "next-intl 미들웨어 파일은 어디에 두나요?",
+      "options": [
+        "src/proxy.ts"
+      ],
+      "choice": "src/proxy.ts",
+      "by": "pipeline",
+      "why": "Next 16은 middleware를 proxy로 이름을 바꿨고, src 폴더를 쓰면 파일이 src 안에 있어야 한다. 템플릿의 루트 middleware.ts는 이 구조에서 실행되지 않는다",
+      "at": "2026-12-19T05:40:43Z"
+    },
+    {
+      "id": "scaffold-tailwind",
+      "stage": "scaffold",
+      "question": "Tailwind는 어떻게 연결하나요?",
+      "options": [
+        "create-next-app 16.5가 만든 Turbopack 로더(@tailwindcss/turbopack)를 그대로 쓴다"
+      ],
+      "choice": "create-next-app 16.5가 만든 Turbopack 로더(@tailwindcss/turbopack)를 그대로 쓴다",
+      "by": "pipeline",
+      "why": "템플릿의 postcss.config.mjs와 @tailwindcss/postcss는 Turbopack 로더와 겹쳐서 넣지 않았다",
+      "at": "2026-12-19T05:40:43Z"
+    },
+    {
+      "id": "scaffold-next-defaults",
+      "stage": "scaffold",
+      "question": "create-next-app 16.5의 기본 설정은 어떻게 하나요?",
+      "options": [
+        "cacheComponents, partialPrefetching을 켠 채로 둔다"
+      ],
+      "choice": "cacheComponents, partialPrefetching을 켠 채로 둔다",
+      "by": "pipeline",
+      "why": "Next 16.5 기본값이고 빌드가 통과했다. /ko, /ja, /en이 정적으로 만들어진다",
+      "at": "2026-12-19T05:40:43Z"
+    },
+    {
+      "id": "scaffold-i18n-structure",
+      "stage": "scaffold",
+      "question": "다국어 라우팅은 어떻게 잡나요?",
+      "options": [
+        "루트 레이아웃을 src/app/[locale]/layout.tsx에 두고 locale별로 정적 생성한다. request.ts는 메시지를 {common} 이름공간으로 읽는다"
+      ],
+      "choice": "루트 레이아웃을 src/app/[locale]/layout.tsx에 두고 locale별로 정적 생성한다. request.ts는 메시지를 {common} 이름공간으로 읽는다",
+      "by": "pipeline",
+      "why": "html lang을 locale마다 바꾸려면 [locale]이 루트 레이아웃이어야 한다. 템플릿 request.ts는 메시지를 평평하게 읽어 NEXT-018의 이름공간 규칙과 맞지 않았다",
+      "at": "2026-12-19T05:40:43Z"
+    },
+    {
+      "id": "scaffold-mode",
+      "stage": "scaffold",
+      "question": "화면 모드는 어떻게 정하나요?",
+      "options": [
+        "data-mode=\"dark\"로 고정하고 시스템 모드 스크립트는 넣지 않는다"
+      ],
+      "choice": "data-mode=\"dark\"로 고정하고 시스템 모드 스크립트는 넣지 않는다",
+      "by": "pipeline",
+      "why": "design-mode에서 어두운 화면 하나로 정했다",
+      "at": "2026-12-19T05:40:43Z"
+    },
+    {
+      "id": "scaffold-types-node",
+      "stage": "scaffold",
+      "question": "@types/node 버전은?",
+      "options": [
+        "^24"
+      ],
+      "choice": "^24",
+      "by": "pipeline",
+      "why": "vitest가 요구하는 피어 버전",
+      "at": "2026-12-19T05:40:43Z"
+    },
+    {
+      "id": "scaffold-eslint",
+      "stage": "scaffold",
+      "question": "eslint-config-next는?",
+      "options": [
+        "지운다"
+      ],
+      "choice": "지운다",
+      "by": "pipeline",
+      "why": "bumpist-code INSTALL.md: flat config + pnpm에서 lint-staged를 깨뜨려 typescript-eslint로 대신한다",
+      "at": "2026-12-19T05:40:43Z"
+    },
+    {
+      "id": "scaffold-lint-scope",
+      "stage": "scaffold",
+      "question": "ESLint가 검사하는 범위는?",
+      "options": [
+        "globalIgnores에 .claude/**와 .bumpist/**를 더한다"
+      ],
+      "choice": "globalIgnores에 .claude/**와 .bumpist/**를 더한다",
+      "by": "pipeline",
+      "why": "ESLint 10은 파일마다 가까운 설정 파일을 찾는다. .bumpist/.cache 안의 bumpist-code 템플릿(Vue용 eslint.config.ts)을 읽다가 없는 패키지 때문에 멈췄다. .oxlintrc.json과 .prettierignore도 .claude를 빼고 있다",
+      "at": "2026-12-19T05:40:43Z"
+    },
+    {
+      "id": "scaffold-prettier-scope",
+      "stage": "scaffold",
+      "question": "Prettier가 고치지 않을 파일은?",
+      "options": [
+        ".bumpist, .impeccable, docs/ai, CLAUDE.md, src/app/styles/bumpist, PRODUCT.md, DESIGN.md"
+      ],
+      "choice": ".bumpist, .impeccable, docs/ai, CLAUDE.md, src/app/styles/bumpist, PRODUCT.md, DESIGN.md",
+      "by": "pipeline",
+      "why": "다른 도구가 만들거나 복사한 파일이다(Bumpist 검증기, impeccable, bumpist-code cli, bumpist-design 토큰). 템플릿이 .claude를 같은 이유로 뺀다",
+      "at": "2026-12-19T05:40:43Z"
+    },
+    {
+      "id": "scaffold-tsconfig-specs",
+      "stage": "scaffold",
+      "question": "스펙 파일은 tsconfig에서 빼나요?",
+      "options": [
+        "빼지 않는다. stories만 뺀다"
+      ],
+      "choice": "빼지 않는다. stories만 뺀다",
+      "by": "pipeline",
+      "why": "템플릿의 \"**/*.spec.{ts,tsx}\"는 tsc가 중괄호를 못 읽어 원래도 스펙을 검사하고 있었다. vite-tsconfig-paths만 이 패턴을 읽어 스펙에서 @/ 별칭이 풀리지 않았다. 스펙은 vitest를 직접 import한다(BaseButton-react 템플릿과 같은 방식)",
+      "at": "2026-12-19T05:40:43Z"
+    },
+    {
+      "id": "scaffold-commitlint-type",
+      "stage": "scaffold",
+      "question": "commitlint 설정 타입은?",
+      "options": [
+        "cz-git의 UserConfig"
+      ],
+      "choice": "cz-git의 UserConfig",
+      "by": "pipeline",
+      "why": "템플릿이 쓰는 @commitlint/types의 UserConfig에는 prompt.alias가 없어 tsc가 실패했다. cz-git의 UserConfig는 commitlint 설정에 prompt를 더한 타입이다",
+      "at": "2026-12-19T05:40:43Z"
+    },
+    {
+      "id": "scaffold-husky-prepare",
+      "stage": "scaffold",
+      "question": "prepare 스크립트는?",
+      "options": [
+        "husky || exit 0"
+      ],
+      "choice": "husky || exit 0",
+      "by": "pipeline",
+      "why": "이 PC의 Node 24.12에서 fs.rmSync가 한글 경로(사용자 폴더)를 만나면 프로세스가 죽는다(0xC0000409). husky가 설치 첫 단계에서 rmSync를 불러 pnpm install 전체가 실패했다. 훅 파일은 husky와 같은 내용으로 .husky/_에 만들어 두었고 core.hooksPath도 설정됐다. Linux CI에는 영향이 없다",
+      "at": "2026-12-19T05:40:43Z"
+    },
+    {
+      "id": "scaffold-data-switch",
+      "stage": "scaffold",
+      "question": "미리보기 데이터와 Supabase는 어떻게 고르나요?",
+      "options": [
+        "src/shared/config/data-source.ts의 resolveDataSource 하나. src/instrumentation.ts가 서버 시작 때 호출한다"
+      ],
+      "choice": "src/shared/config/data-source.ts의 resolveDataSource 하나. src/instrumentation.ts가 서버 시작 때 호출한다",
+      "by": "pipeline",
+      "why": "BUMPIST_DATA=preview면 미리보기, 아니면 NEXT_PUBLIC_SUPABASE_URL이 있을 때 Supabase. 운영(VERCEL_ENV=production)에서 미리보기로 시작하면 서버가 뜨지 않는다. 미리보기 데이터는 src/shared/api/preview(waitlist_signup 3건, 익명 creator 3명, example.com 이메일)",
+      "at": "2026-12-19T05:40:43Z"
+    }
+  ]
+}

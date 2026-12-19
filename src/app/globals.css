@@ -1,0 +1,24 @@
+@import 'tailwindcss';
+@import './styles/bumpist/tokens.css';
+@import './styles/bumpist/tailwind.css';
+@import '@bumpist/ui/styles.css';
+
+body {
+  margin: 0;
+  background: var(--bp-sys-color-bg);
+  color: var(--bp-sys-color-text);
+  font-family: 'Pretendard Variable', Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

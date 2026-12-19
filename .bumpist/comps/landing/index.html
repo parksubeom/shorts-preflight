@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="ko" data-theme="preflight" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쇼츠 프리플라이트 · 쇼츠 올리기 전 자동 검사</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<style>
+:root {
+  --bg: var(--bp-sys-color-bg);
+  --surface: var(--bp-sys-color-surface);
+  --raised: var(--bp-sys-color-surface-raised);
+  --fg: var(--bp-sys-color-text);
+  --muted: var(--bp-sys-color-text-muted);
+  --primary: var(--bp-sys-color-primary);
+  --on-primary: var(--bp-sys-color-primary-fg);
+  --on-accent: var(--bp-sys-color-accent-fg);
+  --positive: var(--bp-sys-color-positive);
+  --notice: var(--bp-sys-color-notice);
+  --ring: var(--bp-sys-color-focus-ring);
+  --input: var(--bp-sys-color-input);
+  --line: color-mix(in oklab, var(--fg) 9%, transparent);
+  --line-strong: color-mix(in oklab, var(--fg) 15%, transparent);
+  --r-control: var(--bp-sys-radius-control);
+  --r-container: var(--bp-sys-radius-container);
+  --shadow: var(--bp-sys-shadow-overlay);
+  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 17px; line-height: 1.65; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: anywhere; }
+::selection { background: color-mix(in oklab, var(--primary) 20%, transparent); }
+a { color: inherit; }
+img { display: block; }
+.num { font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+/* controls */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 56px; padding: 0 24px; border: 0; border-radius: var(--r-control); background: var(--primary); color: var(--on-primary); font: inherit; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer; text-decoration: none; white-space: nowrap; transition: background-color .15s ease-out; }
+.btn:hover { background: color-mix(in oklab, var(--primary) 86%, var(--fg)); }
+.btn-sm { height: 38px; padding: 0 14px; font-size: 14px; }
+.btn-line { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--r-control); background: var(--raised); color: var(--fg); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; transition: border-color .15s ease-out; }
+.btn-line:hover { border-color: color-mix(in oklab, var(--fg) 30%, transparent); }
+.badge { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: var(--r-control); font-size: 13px; font-weight: 600; letter-spacing: 0; white-space: nowrap; }
+.badge-primary { background: color-mix(in oklab, var(--primary) 10%, transparent); color: var(--primary); }
+.badge-notice { background: color-mix(in oklab, var(--notice) 9%, transparent); color: var(--notice); }
+.badge-quiet { height: 22px; padding: 0 8px; font-size: 12px; background: var(--surface); color: var(--muted); }
+.dot { width: 6px; height: 6px; border-radius: 3px; background: currentColor; }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.nav-in { height: 64px; display: flex; align-items: center; gap: 40px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: -0.02em; text-decoration: none; }
+.brand svg { width: 26px; height: 26px; }
+.brand-wrap { display: flex; align-items: center; gap: 10px; }
+.brand-wrap .badge { height: 24px; padding: 0 8px; font-size: 12px; }
+.links { display: flex; gap: 28px; font-size: 15px; color: var(--muted); }
+.links a { text-decoration: none; transition: color .15s ease-out; }
+.links a:hover { color: var(--fg); }
+.nav-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.lang { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 10px 0 12px; border: 1px solid var(--line-strong); border-radius: var(--r-control); background: var(--raised); color: var(--fg); font: inherit; font-size: 14px; cursor: pointer; }
+.lang svg.i { width: 16px; height: 16px; color: var(--muted); }
+
+/* hero */
+.hero { padding: 72px 0 0; text-align: center; }
+.nw { white-space: nowrap; }
+h1 { margin: 0 auto; max-width: 920px; font-size: 58px; line-height: 1.22; font-weight: 700; letter-spacing: -0.035em; text-wrap: balance; }
+.lead { margin: 22px auto 0; max-width: 760px; font-size: 20px; line-height: 1.6; color: var(--muted); text-wrap: pretty; }
+.signup { margin: 36px auto 0; display: flex; gap: 8px; max-width: 480px; }
+.signup input { flex: 1; min-width: 0; height: 56px; padding: 0 18px; border: 1px solid var(--input); border-radius: var(--r-control); background: var(--raised); color: var(--fg); font: inherit; font-size: 17px; transition: border-color .15s ease-out; }
+.signup input::placeholder { color: var(--muted); }
+.signup input:focus { border-color: var(--ring); outline: 2px solid color-mix(in oklab, var(--ring) 28%, transparent); outline-offset: 0; }
+.fineprint { margin: 12px auto 0; max-width: 620px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.fineprint a { color: var(--fg); text-underline-offset: 3px; white-space: nowrap; }
+
+/* product window */
+.stage { max-width: 1120px; margin: 56px auto 0; padding: 0 32px; }
+.app { position: relative; text-align: left; background: var(--raised); border: 1px solid var(--line-strong); border-radius: var(--r-container); box-shadow: var(--shadow); overflow: hidden; }
+.app-bar { display: flex; align-items: center; gap: 16px; height: 60px; padding: 0 20px; border-bottom: 1px solid var(--line); }
+.file { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 15px; }
+.file svg.i { color: var(--muted); }
+.file strong { font-weight: 600; }
+.file .meta { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.app-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.app-body { display: grid; grid-template-columns: 296px 1fr; }
+.preview { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 24px; background: var(--surface); border-right: 1px solid var(--line); }
+.frame { position: relative; width: 212px; aspect-ratio: 9 / 16; border-radius: var(--r-container); overflow: hidden; background: var(--fg); }
+.frame img { width: 100%; height: 100%; object-fit: cover; }
+.frame-tag { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: var(--r-control); background: color-mix(in oklab, var(--bg) 82%, transparent); color: var(--fg); font-size: 12px; font-weight: 600; }
+.frame-tag .n { width: 20px; height: 20px; font-size: 11px; }
+.player { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.player b { color: var(--fg); font-weight: 600; }
+.player svg { width: 16px; height: 16px; fill: currentColor; stroke: none; color: var(--fg); }
+.results { padding: 20px 24px 20px; }
+.results-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 12px 10px; }
+.results-title { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+.results-head span { font-size: 13px; color: var(--muted); }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.checks li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto 64px; align-items: center; gap: 14px; min-height: 50px; padding: 12px; border-radius: var(--r-control); font-size: 15px; }
+.checks li > :nth-child(2) { white-space: nowrap; }
+.checks .d { color: var(--muted); font-size: 14px; text-align: right; }
+.checks .s { font-size: 13px; font-weight: 600; text-align: right; }
+.checks .ok svg.i { color: var(--positive); }
+.checks .ok .s { color: var(--positive); }
+.checks .issue .s { color: var(--notice); }
+.checks .issue svg.i { color: var(--notice); }
+.checks .sel { background: var(--surface); }
+.checks .sel .d { color: var(--fg); }
+.n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: var(--r-control); background: var(--notice); color: var(--on-accent); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+
+/* timeline */
+.timeline { display: grid; grid-template-columns: 52px minmax(0, 1fr); padding: 14px 24px 22px 12px; border-bottom: 1px solid var(--line); }
+.tl-labels, .track { display: grid; grid-template-rows: 30px 64px 52px; row-gap: 8px; }
+.tl-labels { padding-right: 12px; font-size: 12px; color: var(--muted); align-items: center; justify-items: end; }
+.track { position: relative; }
+.ruler { position: relative; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line); }
+.ruler span { position: absolute; bottom: 6px; transform: translateX(-50%); white-space: nowrap; }
+.ruler span:first-child { transform: none; }
+.ruler span:last-child { transform: translateX(-100%); }
+.ruler i { position: absolute; bottom: -1px; width: 1px; height: 5px; background: var(--line-strong); }
+.thumbs { display: flex; gap: 1px; border-radius: var(--r-control); overflow: hidden; background: var(--fg); }
+.thumbs img { flex: 1 1 0; min-width: 0; height: 64px; object-fit: cover; }
+.wave { position: relative; border-radius: var(--r-control); background: var(--surface); overflow: hidden; }
+.wave svg { position: absolute; inset: 6px 0; width: 100%; height: calc(100% - 12px); }
+.span { position: absolute; background: color-mix(in oklab, var(--notice) 13%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--notice) 75%, transparent); min-width: 6px; pointer-events: none; }
+.span.v { top: 38px; height: 64px; }
+.span.a { top: 110px; height: 52px; }
+.mark { position: absolute; top: 2px; transform: translateX(-50%); }
+.playhead { position: absolute; top: 24px; bottom: -8px; width: 2px; margin-left: -1px; background: var(--primary); pointer-events: none; }
+.playhead::before { content: ""; position: absolute; top: -2px; left: -5px; width: 12px; height: 12px; border-radius: 6px; background: var(--primary); box-shadow: 0 0 0 3px var(--raised); }
+
+/* drop overlay */
+.drop { position: absolute; inset: 0; z-index: 5; display: none; place-items: start center; padding: 150px 24px 24px; background: color-mix(in oklab, var(--raised) 90%, transparent); border-radius: var(--r-container); outline: 2px dashed var(--ring); outline-offset: -12px; text-align: center; }
+.drop strong { display: block; margin-top: 12px; font-size: 22px; letter-spacing: -0.02em; }
+.drop p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+.drop svg.i { width: 36px; height: 36px; color: var(--primary); margin: 0 auto; }
+body.dragging .drop { display: grid; }
+
+.caption { max-width: 1120px; margin: 16px auto 0; padding: 0 32px; font-size: 13px; color: var(--muted); text-align: center; }
+
+/* sections */
+.section { padding: 136px 0; }
+.section.tight { padding-top: 0; }
+.eyebrowless h2, .section h2 { margin: 0; font-size: 42px; line-height: 1.3; font-weight: 700; letter-spacing: -0.035em; text-wrap: balance; }
+.sub { margin: 18px 0 0; max-width: 640px; font-size: 19px; line-height: 1.65; color: var(--muted); text-wrap: pretty; }
+.band { background: var(--surface); }
+
+.spec { margin-top: 64px; border-top: 1px solid var(--line); }
+.spec-row { display: grid; grid-template-columns: 340px minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding: 28px 0; border-bottom: 1px solid var(--line); }
+.spec-row h3 { margin: 0; font-size: 21px; line-height: 1.4; font-weight: 700; letter-spacing: -0.02em; }
+.spec-row p { margin: 6px 0 0; font-size: 16px; color: var(--muted); }
+.crit { font-size: 14px; line-height: 1.6; color: var(--muted); }
+.crit b { display: block; margin-bottom: 2px; font-size: 13px; font-weight: 600; color: var(--fg); }
+.viz { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; height: 112px; padding: 14px 16px; border-radius: var(--r-control); background: var(--surface); }
+.viz-strip { display: flex; gap: 4px; }
+.viz-strip figure { margin: 0; display: grid; gap: 4px; justify-items: center; }
+.viz-strip img { width: 38px; height: 68px; border-radius: 3px; object-fit: cover; }
+.viz-strip figcaption { font-size: 11px; color: var(--muted); }
+.viz-strip .hit img { box-shadow: 0 0 0 2px var(--notice); }
+.viz-strip .hit figcaption { color: var(--notice); font-weight: 600; }
+.viz-wave { position: relative; flex: 1; height: 100%; }
+.viz-wave svg { width: 100%; height: 100%; display: block; }
+.viz-note { position: absolute; right: 12px; top: 10px; font-size: 11px; font-weight: 600; color: var(--notice); }
+.lanes { flex: 1; display: grid; gap: 8px; }
+.lane-row { display: grid; grid-template-columns: 32px 1fr; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
+.lane-row .mini { display: flex; gap: 2px; height: 34px; border-radius: 4px; overflow: hidden; }
+.lane-row .mini img { flex: 1; min-width: 0; height: 100%; object-fit: cover; border-radius: 0; }
+.lane-row .empty { height: 34px; border: 1.5px dashed color-mix(in oklab, var(--notice) 70%, transparent); border-radius: 4px; display: grid; place-items: center; color: var(--notice); font-weight: 600; background: color-mix(in oklab, var(--notice) 6%, transparent); }
+
+.how { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 72px; align-items: start; margin-top: 64px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 32px; }
+.steps li { display: grid; grid-template-columns: 44px 1fr; gap: 18px; }
+.step-n { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-control); background: var(--raised); border: 1px solid var(--line-strong); color: var(--primary); font-weight: 700; }
+.steps h3 { margin: 8px 0 4px; font-size: 20px; letter-spacing: -0.02em; }
+.steps p { margin: 0; color: var(--muted); font-size: 16px; }
+.panel { background: var(--raised); border: 1px solid var(--line); border-radius: var(--r-container); padding: 28px; }
+.panel h3 { margin: 0 0 4px; font-size: 17px; letter-spacing: -0.02em; }
+.panel .sub2 { margin: 0 0 18px; font-size: 14px; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 14px 0; border-top: 1px solid var(--line); }
+th { font-weight: 600; }
+td { text-align: right; font-variant-numeric: tabular-nums; }
+.panel .foot { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+
+.honest { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
+.mini-app { background: var(--raised); border: 1px solid var(--line-strong); border-radius: var(--r-container); box-shadow: var(--shadow); overflow: hidden; }
+.mini-app .app-bar { height: 56px; }
+.mini-app .checks { padding: 12px; }
+.checks .skip svg.i { color: var(--muted); }
+.checks .skip .s { color: var(--muted); }
+.checks .skip .d { color: var(--fg); }
+.mini-caption { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+
+.faq { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 72px; }
+.faq dl { margin: 0; border-top: 1px solid var(--line); }
+.faq dt { padding: 24px 0 0; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+.faq dd { margin: 8px 0 0; padding-bottom: 24px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 16px; }
+
+.close { text-align: center; padding: 120px 0; background: color-mix(in oklab, var(--primary) 6%, var(--bg)); }
+.close .signup { margin-top: 32px; }
+
+footer { padding: 40px 0 56px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.foot-in { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.foot-in .brand { color: var(--fg); font-size: 15px; }
+.foot-in .brand svg { width: 22px; height: 22px; }
+.foot-links { display: flex; gap: 20px; }
+.foot-in .lang { margin-left: auto; }
+.provenance { margin-top: 20px; font-size: 13px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 20px; }
+  .nav-in { gap: 12px; height: 60px; }
+  .links { display: none; }
+  .brand span { font-size: 16px; }
+  .brand-wrap { gap: 8px; }
+  .nav-right .btn-sm { display: none; }
+  .lang .label { display: none; }
+  h1 { font-size: 34px; line-height: 1.3; letter-spacing: -0.03em; }
+  .lead { font-size: 17px; }
+  .signup { flex-direction: column; }
+  .signup input { flex: none; }
+  .hero { padding-top: 48px; }
+  .signup .btn { width: 100%; }
+  .stage { margin-top: 40px; padding: 0 16px; }
+  .app-bar { height: auto; padding: 12px 14px; flex-wrap: wrap; gap: 8px; }
+  .file .meta { display: none; }
+  .app-actions { margin-left: 0; width: 100%; justify-content: space-between; }
+  .app-body { grid-template-columns: 1fr; }
+  .preview { display: none; }
+  .results { padding: 12px 8px 14px; }
+  .results-head { padding: 0 8px 8px; }
+  .checks li { grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; padding: 10px 8px; font-size: 14px; }
+  .checks .s { display: none; }
+  .checks .d { font-size: 13px; }
+  .mini-app .file .meta { display: inline; }
+  .mini-app .checks li { row-gap: 2px; }
+  .mini-app .checks .s { display: block; }
+  .mini-app .checks .d { grid-column: 2 / -1; grid-row: 2; text-align: left; }
+  .timeline { grid-template-columns: 34px minmax(0, 1fr); padding: 10px 14px 16px 4px; }
+  .tl-labels, .track { grid-template-rows: 28px 52px 44px; }
+  .tl-labels { padding-right: 8px; font-size: 11px; }
+  .thumbs img { height: 52px; }
+  .thumbs img:nth-child(even) { display: none; }
+  .ruler span.mid { display: none; }
+  .span.v { top: 36px; height: 52px; }
+  .span.a { top: 96px; height: 44px; }
+  .playhead { top: 22px; }
+  .caption { padding: 0 20px; text-align: left; }
+  .section { padding: 88px 0; }
+  .section h2 { font-size: 28px; line-height: 1.35; }
+  .sub { font-size: 16px; }
+  .spec { margin-top: 40px; }
+  .spec-row { grid-template-columns: 1fr; gap: 14px; padding: 24px 0; }
+  .spec-row h3 { font-size: 19px; }
+  .viz { height: 104px; }
+  .how, .honest, .faq { grid-template-columns: 1fr; gap: 40px; }
+  .how { margin-top: 40px; }
+  .panel { padding: 22px; }
+  .close { padding: 88px 0; }
+  .foot-in .lang { margin-left: 0; }
+}
+</style>
+</head>
+<body data-profile="consumer">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 26 26"><rect x="6.5" y="2" width="13" height="22" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.6 13.4l2.4 2.4 4.4-4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.25"/><path d="M6.6 10.3l2.3 2.3 4.5-4.8"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.25"/><path d="M10 5.9v5"/><path d="M10 13.9v.2"/></symbol>
+  <symbol id="i-skip" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.25" stroke-dasharray="2.6 2.4"/><path d="M6.8 10h6.4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 20 20"><path d="M11.5 2.75H6a1.75 1.75 0 0 0-1.75 1.75v11A1.75 1.75 0 0 0 6 17.25h8a1.75 1.75 0 0 0 1.75-1.75V7z"/><path d="M11.5 2.75V7h4.25"/><path d="M8.4 10.2v4.1l3.4-2.05z"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 20 20"><path d="M10 12.5V3.5"/><path d="M6.5 7L10 3.5 13.5 7"/><path d="M3.5 12.5v2.25c0 .97.78 1.75 1.75 1.75h9.5c.97 0 1.75-.78 1.75-1.75V12.5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15"/><path d="M10 2.5c2 2.1 3 4.6 3 7.5s-1 5.4-3 7.5c-2-2.1-3-4.6-3-7.5s1-5.4 3-7.5z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 20 20"><path d="M6 8l4 4 4-4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M4.5 3.2v9.6c0 .5.55.8.97.53l7.4-4.8a.63.63 0 0 0 0-1.06l-7.4-4.8a.63.63 0 0 0-.97.53z"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <div class="brand-wrap"><a class="brand" href="#top"><svg style="color:var(--primary)"><use href="#logo"/></svg><span>쇼츠 프리플라이트</span></a><span class="badge badge-primary">출시 준비 중</span></div>
+    <nav class="links" aria-label="페이지 안 이동">
+      <a href="#checks">검사 항목</a>
+      <a href="#how">작동 방식</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </nav>
+    <div class="nav-right">
+      <button class="lang" type="button" aria-label="언어: 한국어"><svg class="i"><use href="#i-globe"/></svg><span class="label">한국어</span><svg class="i"><use href="#i-chev"/></svg></button>
+      <a class="btn btn-sm" href="#signup">출시 알림 받기</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1>쇼츠 업로드 전 검사<br><span class="nw">검은 화면,</span> <span class="nw">소리 빠짐,</span> <span class="nw">멈춘 화면</span></h1>
+      <p class="lead">브라우저 안에서 검사해요. 파일은 서버로 가지 않아요.</p>
+      <form class="signup" id="signup" onsubmit="return false">
+        <label class="sr-only" for="email">이메일</label>
+        <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
+        <button class="btn" type="submit">출시 알림 받기</button>
+      </form>
+      <p class="fineprint">출시 알림용으로 이메일, 언어, 들어온 경로를 저장해요. 출시 메일을 보내고 30일 뒤 지워요. <a href="#">개인정보 안내</a></p>
+    </div>
+
+    <div class="stage">
+      <div class="app" id="app" role="group" aria-label="검사 결과 예시: 결함 4개를 넣은 60초 합성 영상">
+        <div class="app-bar">
+          <div class="file"><svg class="i"><use href="#i-file"/></svg><strong>demo_60s.mp4</strong><span class="meta num">1:00 · 720×1280 · H.264 · AAC</span></div>
+          <div class="app-actions">
+            <span class="badge badge-notice">확인할 곳 4개</span>
+            <a class="btn-line" href="#try"><svg class="i"><use href="#i-upload"/></svg>내 영상으로 검사<span class="badge badge-quiet">준비 중</span></a>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="tl-labels" aria-hidden="true"><span></span><span>화면</span><span>소리</span></div>
+          <div class="track" id="track">
+            <div class="ruler num" id="ruler" aria-hidden="true"></div>
+            <div class="thumbs" id="thumbs"></div>
+            <div class="wave"><svg id="wave" viewBox="0 0 600 40" preserveAspectRatio="none" role="img" aria-label="소리 파형. 40~43초 무음, 50초 부근 최대치 도달"></svg></div>
+          </div>
+        </div>
+        <div class="app-body">
+          <div class="preview">
+            <div class="frame">
+              <img src="assets/demo-frame-26_5.webp" alt="26.5초 화면. 25.1초부터 같은 화면" width="212" height="377">
+              <div class="frame-tag num"><span class="n">2</span>26.5초 · 멈춘 화면</div>
+            </div>
+            <div class="player num"><svg><use href="#i-play"/></svg><b>0:26.5</b> / 1:00</div>
+          </div>
+          <div class="results">
+            <div class="results-head"><strong class="results-title">검사 결과</strong><span class="num">3.3초 · 프레임 601장 확인</span></div>
+            <ul class="checks">
+              <li class="ok"><svg class="i"><use href="#i-check"/></svg><span>길이와 비율</span><span class="d num">60.0초 · 9:16 세로</span><span class="s">통과</span></li>
+              <li class="ok"><svg class="i"><use href="#i-check"/></svg><span>오디오 트랙</span><span class="d num">AAC · 48kHz · 스테레오</span><span class="s">통과</span></li>
+              <li class="issue"><span class="n">1</span><span>검은 화면</span><span class="d num">10.0~13.0초</span><span class="s">확인 필요</span></li>
+              <li class="issue sel"><span class="n">2</span><span>멈춘 화면</span><span class="d num">25.1~28.0초</span><span class="s">확인 필요</span></li>
+              <li class="issue"><span class="n">3</span><span>소리 끊김</span><span class="d num">40.0~43.0초</span><span class="s">확인 필요</span></li>
+              <li class="issue"><span class="n">4</span><span>소리 찢어짐</span><span class="d num">50.0~50.6초 · 샘플 475개</span><span class="s">확인 필요</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="drop" aria-hidden="true">
+          <div>
+            <svg class="i"><use href="#i-upload"/></svg>
+            <strong>놓으면 출시 알림 신청으로 이동</strong>
+            <p>아직 검사하지 않아요. 파일은 열지 않아요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="caption">결함 4개를 넣은 60초 합성 영상의 실제 검사 결과. 검사 시간은 Windows PC 1대, Chrome 기준.</p>
+  </section>
+
+  <section class="section" id="checks">
+    <div class="wrap">
+      <h2>검사 항목 6가지</h2>
+      <p class="sub">영상 처음부터 끝까지 확인해요. 판단 기준은 오른쪽에 적었어요.</p>
+      <div class="spec">
+        <div class="spec-row">
+          <div class="viz" aria-hidden="true">
+            <svg viewBox="0 0 300 84" width="100%" height="84">
+              <rect x="6" y="4" width="42" height="74" rx="6" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/>
+              <text x="27" y="46" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor" fill-opacity=".7">9:16</text>
+              <rect x="70" y="36" width="214" height="10" rx="5" fill="currentColor" fill-opacity=".1"/>
+              <rect x="70" y="36" width="71" height="10" rx="5" style="fill:var(--positive)"/>
+              <text x="70" y="26" font-size="11" fill="currentColor" fill-opacity=".7">0초</text>
+              <text x="141" y="26" font-size="11" text-anchor="middle" style="fill:var(--positive)" font-weight="600">60.0초</text>
+              <text x="284" y="26" font-size="11" text-anchor="end" fill="currentColor" fill-opacity=".7">3분</text>
+              <text x="70" y="66" font-size="11" fill="currentColor" fill-opacity=".7">쇼츠 최대 길이</text>
+            </svg>
+          </div>
+          <div><h3>길이와 비율</h3><p>3분 초과 여부와 화면 비율</p></div>
+          <div class="crit"><b>기준</b>3분 이하, 세로 또는 정사각형. YouTube 쇼츠 도움말 기준</div>
+        </div>
+        <div class="spec-row">
+          <div class="viz" aria-hidden="true">
+            <div class="lanes">
+              <div class="lane-row"><span>화면</span><div class="mini" id="mini-video"></div></div>
+              <div class="lane-row"><span>소리</span><div class="empty">오디오 트랙 없음</div></div>
+            </div>
+          </div>
+          <div><h3>오디오 트랙 없음</h3><p>소리 트랙이 빠진 파일</p></div>
+          <div class="crit"><b>기준</b>파일 안 오디오 트랙이 0개</div>
+        </div>
+        <div class="spec-row">
+          <div class="viz" aria-hidden="true"><div class="viz-strip" id="strip-black"></div></div>
+          <div><h3>검은 화면</h3><p>2초 넘게 이어지는 검은 화면</p></div>
+          <div class="crit"><b>기준</b>화면의 98% 이상이 어두운 상태가 2초 이상</div>
+        </div>
+        <div class="spec-row">
+          <div class="viz" aria-hidden="true"><div class="viz-strip" id="strip-freeze"></div></div>
+          <div><h3>멈춘 화면</h3><p>2초 넘게 멈춘 화면</p></div>
+          <div class="crit"><b>기준</b>0.1초 간격 비교에서 바뀐 화소 0.05% 이하가 2초 이상</div>
+        </div>
+        <div class="spec-row">
+          <div class="viz" aria-hidden="true"><div class="viz-wave"><svg id="wave-silence" viewBox="0 0 120 60" preserveAspectRatio="none"></svg></div><span class="viz-note num">40.0~43.0초</span></div>
+          <div><h3>소리 끊김</h3><p>2초 넘게 소리가 없는 구간</p></div>
+          <div class="crit"><b>기준</b>-60dB 아래가 2초 이상</div>
+        </div>
+        <div class="spec-row">
+          <div class="viz" aria-hidden="true"><div class="viz-wave"><svg id="wave-clip" viewBox="0 0 70 60" preserveAspectRatio="none"></svg></div><span class="viz-note num">샘플 475개</span></div>
+          <div><h3>소리 찢어짐</h3><p>최대치에 닿아 찢어진 소리</p></div>
+          <div class="crit"><b>기준</b>최대치(0dBFS)에 닿은 샘플이 1개 이상</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="how">
+    <div class="wrap">
+      <h2>브라우저 안에서 하는 검사</h2>
+      <p class="sub">영상과 파일 이름은 저장하지 않아요.</p>
+      <div class="how">
+        <ol class="steps">
+          <li><span class="step-n">1</span><div><h3>파일 놓기</h3><p>파일은 내 컴퓨터에 그대로 있어요.</p></div></li>
+          <li><span class="step-n">2</span><div><h3>브라우저가 읽기</h3><p>브라우저 내장 WebCodecs로 화면과 소리를 꺼내요.</p></div></li>
+          <li><span class="step-n">3</span><div><h3>항목별 검사</h3><p>화면은 0.1초, 소리는 0.05초 단위로 봐요.</p></div></li>
+        </ol>
+        <div class="panel">
+          <h3>60초 영상 검사 시간</h3>
+          <p class="sub2">0일차 시험 · 720×1280 합성 영상</p>
+          <table>
+            <tbody>
+              <tr><th scope="row">Chrome</th><td>1.9~5.3초</td></tr>
+              <tr><th scope="row">Edge</th><td>2.3~3.1초</td></tr>
+              <tr><th scope="row">Firefox</th><td>5.9~8.3초</td></tr>
+            </tbody>
+          </table>
+          <p class="foot">Windows PC 1대 기준. 기기와 파일에 따라 달라요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap honest">
+      <div>
+        <h2>못 읽은 항목은 '검사 못 함'</h2>
+        <p class="sub">읽지 못한 항목을 통과로 표시하지 않아요.</p>
+      </div>
+      <div>
+        <div class="mini-app">
+          <div class="app-bar">
+            <div class="file"><svg class="i"><use href="#i-file"/></svg><strong>main-hevc.mp4</strong><span class="meta">Firefox 142</span></div>
+          </div>
+          <ul class="checks">
+            <li class="ok"><svg class="i"><use href="#i-check"/></svg><span>길이와 비율</span><span class="d num">60.0초 · 9:16 세로</span><span class="s">통과</span></li>
+            <li class="skip"><svg class="i"><use href="#i-skip"/></svg><span>화면 검사</span><span class="d">이 브라우저가 HEVC 영상을 못 읽어요</span><span class="s">검사 못 함</span></li>
+            <li class="issue"><svg class="i"><use href="#i-alert"/></svg><span>소리 검사</span><span class="d num">끊김 40.0~43.0초 · 찢어짐 50.0~51.0초</span><span class="s">확인 필요</span></li>
+          </ul>
+        </div>
+        <p class="mini-caption">0일차 시험, Firefox 142에서 HEVC 영상을 검사한 결과. 화면은 못 읽었고 소리는 끝까지 검사했어요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="faq">
+    <div class="wrap faq">
+      <h2>자주 묻는 질문</h2>
+      <dl>
+        <dt>언제 나오나요?</dt>
+        <dd>만드는 중이에요. 출시되면 신청한 메일로 알려요.</dd>
+        <dt>어떤 파일을 읽나요?</dt>
+        <dd>시험에서 MP4, MOV, WebM을 읽었어요. H.264·VP9 영상과 AAC·Opus 소리는 Chrome, Edge, Firefox에서 모두 읽었어요. HEVC 영상은 Chrome과 Edge만 읽었어요.</dd>
+        <dt>휴대폰에서도 되나요?</dt>
+        <dd>iPhone Safari와 Android Chrome은 아직 시험 전이에요. 출시 전에 시험할 예정이에요.</dd>
+        <dt>영상이 서버로 가나요?</dt>
+        <dd>아니요. 브라우저가 파일을 읽고 검사해요. 영상과 파일 이름은 저장하지 않아요.</dd>
+        <dt>신청은 어떻게 취소하나요?</dt>
+        <dd>신청한 브라우저에서 '신청 내용 보기'를 열고 '신청 취소'를 누르면 바로 지워져요.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="wrap">
+      <h2 style="margin:0;font-size:clamp(28px,4vw,42px);line-height:1.3;letter-spacing:-0.035em">출시 알림 신청</h2>
+      <form class="signup" onsubmit="return false">
+        <label class="sr-only" for="email2">이메일</label>
+        <input id="email2" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
+        <button class="btn" type="submit">출시 알림 받기</button>
+      </form>
+      <p class="fineprint">출시 알림용으로 이메일, 언어, 들어온 경로를 저장해요. 출시 메일을 보내고 30일 뒤 지워요. <a href="#">개인정보 안내</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <a class="brand" href="#top"><svg style="color:var(--primary)"><use href="#logo"/></svg><span>쇼츠 프리플라이트</span></a>
+      <div class="foot-links"><a href="#">개인정보 안내</a></div>
+      <button class="lang" type="button" aria-label="언어: 한국어"><svg class="i"><use href="#i-globe"/></svg><span class="label">한국어</span><svg class="i"><use href="#i-chev"/></svg></button>
+    </div>
+    <p class="provenance">화면 예시는 모두 합성 영상으로 만들었어요.</p>
+  </div>
+</footer>
+
+<script src="assets/wave.js"></script>
+<script>
+(() => {
+  const W = window.DEMO_WAVE, SEC = W.seconds, peak = W.peak, BINS = peak.length;
+  const ISSUES = [
+    { n: 1, lane: 'v', from: 10, to: 13 },
+    { n: 2, lane: 'v', from: 25.1, to: 28 },
+    { n: 3, lane: 'a', from: 40, to: 43 },
+    { n: 4, lane: 'a', from: 50, to: 50.55 },
+  ];
+  const pct = (t) => (t / SEC) * 100 + '%';
+  const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+  const ruler = document.getElementById('ruler');
+  [0, 10, 20, 30, 40, 50, 60].forEach((t, i, a) => {
+    const s = document.createElement('span');
+    s.textContent = t === 0 ? '0초' : t === 60 ? '60초' : String(t);
+    if (i > 0 && i < a.length - 1) s.className = 'mid';
+    s.style.left = pct(t); ruler.appendChild(s);
+    const tick = document.createElement('i'); tick.style.left = pct(t); ruler.appendChild(tick);
+  });
+
+  const thumbs = document.getElementById('thumbs');
+  for (let i = 0; i < 30; i++) {
+    const img = new Image();
+    img.src = `assets/demo-thumb-${String(i).padStart(2, '0')}.webp`;
+    img.alt = ''; img.loading = 'lazy'; thumbs.appendChild(img);
+  }
+
+  const track = document.getElementById('track');
+  for (const it of ISSUES) {
+    const sp = document.createElement('div');
+    sp.className = 'span ' + it.lane; sp.style.left = pct(it.from); sp.style.width = pct(it.to - it.from);
+    track.appendChild(sp);
+    const m = document.createElement('span');
+    m.className = 'mark n'; m.textContent = it.n; m.style.left = pct((it.from + it.to) / 2);
+    track.appendChild(m);
+  }
+  const ph = document.createElement('div'); ph.className = 'playhead'; ph.style.left = pct(26.5); track.appendChild(ph);
+
+  const ns = 'http://www.w3.org/2000/svg';
+  function bars(svg, from, to, h) {
+    const n = to - from, mid = h / 2, primary = css('--bp-sys-color-primary'), notice = css('--bp-sys-color-notice');
+    const base = document.createElementNS(ns, 'rect');
+    base.setAttribute('x', 0); base.setAttribute('y', mid - 0.25); base.setAttribute('width', n); base.setAttribute('height', 0.5);
+    base.setAttribute('fill', css('--bp-sys-color-text-muted')); base.setAttribute('fill-opacity', '.35'); svg.appendChild(base);
+    for (let b = from; b < to; b++) {
+      const p = peak[b]; if (p < 0.002) continue;
+      const hh = Math.max(0.6, Math.min(1, p) * (mid - 1));
+      const r = document.createElementNS(ns, 'rect');
+      r.setAttribute('x', b - from + 0.16); r.setAttribute('width', 0.68);
+      r.setAttribute('y', mid - hh); r.setAttribute('height', hh * 2);
+      const clip = p >= 0.999;
+      r.setAttribute('fill', clip ? notice : primary); r.setAttribute('fill-opacity', clip ? '1' : '.72');
+      svg.appendChild(r);
+    }
+  }
+  bars(document.getElementById('wave'), 0, BINS, 40);
+  bars(document.getElementById('wave-silence'), 350, 470, 60);
+  bars(document.getElementById('wave-clip'), 470, 540, 60);
+  const sil = document.getElementById('wave-silence');
+  const hl = document.createElementNS(ns, 'rect');
+  hl.setAttribute('x', 50); hl.setAttribute('y', 0); hl.setAttribute('width', 30); hl.setAttribute('height', 60);
+  hl.setAttribute('fill', css('--bp-sys-color-notice')); hl.setAttribute('fill-opacity', '.12'); sil.insertBefore(hl, sil.firstChild);
+
+  const strip = (id, times, hits) => {
+    const el = document.getElementById(id);
+    for (const t of times) {
+      const f = document.createElement('figure'); if (hits.includes(t)) f.className = 'hit';
+      f.innerHTML = `<img src="assets/demo-detail-${String(t).replace('.', '_')}.webp" alt=""><figcaption class="num">${t}초</figcaption>`;
+      el.appendChild(f);
+    }
+  };
+  strip('strip-black', [8.5, 9.5, 10.5, 11.5, 12.5, 13.5], [10.5, 11.5, 12.5]);
+  strip('strip-freeze', [23.5, 24.5, 25.5, 26.5, 27.5, 28.5], [25.5, 26.5, 27.5]);
+  const mv = document.getElementById('mini-video');
+  [0, 3, 7, 11, 15, 19, 23, 27].forEach((i) => { const im = new Image(); im.src = `assets/demo-thumb-${String(i).padStart(2, '0')}.webp`; im.alt = ''; mv.appendChild(im); });
+
+  // 파일을 끌어 오면 제품 창이 놓는 칸이 된다. 파일 내용은 읽지 않는다.
+  let depth = 0;
+  const hasFiles = (e) => e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files');
+  addEventListener('dragenter', (e) => { if (!hasFiles(e)) return; depth++; document.body.classList.add('dragging'); });
+  addEventListener('dragleave', () => { depth = Math.max(0, depth - 1); if (!depth) document.body.classList.remove('dragging'); });
+  addEventListener('dragover', (e) => { if (hasFiles(e)) e.preventDefault(); });
+  addEventListener('drop', (e) => { e.preventDefault(); depth = 0; document.body.classList.remove('dragging'); location.hash = 'try'; });
+  if (new URLSearchParams(location.search).get('state') === 'drag') document.body.classList.add('dragging');
+})();
+</script>
+</body>
+</html>

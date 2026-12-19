@@ -1,0 +1,25 @@
+{
+  "$schema": "https://parksubeom.github.io/bumpist-agents/schemas/data/v0.json",
+  "tenancy": "user",
+  "roles": ["creator"],
+  "entities": [
+    {
+      "name": "waitlist_signup",
+      "owner": "user_id",
+      "fields": [
+        { "name": "id", "type": "uuid", "required": true },
+        { "name": "user_id", "type": "uuid", "required": true, "unique": true },
+        { "name": "email", "type": "text", "required": true },
+        { "name": "locale", "type": "enum", "values": ["ko", "ja", "en"], "required": true },
+        { "name": "source", "type": "text" },
+        { "name": "batch_interest", "type": "bool", "required": true },
+        { "name": "batch_interest_at", "type": "timestamptz" },
+        { "name": "created_at", "type": "timestamptz", "required": true }
+      ],
+      "access": {
+        "creator": ["read", "create", "update", "delete"]
+      },
+      "seed": 3
+    }
+  ]
+}

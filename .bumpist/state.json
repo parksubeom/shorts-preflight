@@ -1,0 +1,23 @@
+{
+  "$schema": "https://parksubeom.github.io/bumpist-agents/schemas/workspace/v0.json#/$defs/state",
+  "stage": "design",
+  "guide": "technical",
+  "approvals": [
+    {
+      "stage": "brief",
+      "by": "Bumpist",
+      "at": "2026-12-17T15:25:01Z"
+    },
+    {
+      "stage": "spec",
+      "by": "Bumpist",
+      "at": "2026-12-17T15:29:41Z"
+    },
+    {
+      "stage": "design",
+      "by": "Bumpist",
+      "at": "2026-12-19T05:09:52Z"
+    }
+  ],
+  "updatedAt": "2026-12-19T05:09:52Z"
+}

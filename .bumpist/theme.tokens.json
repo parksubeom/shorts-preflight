@@ -1,0 +1,265 @@
+{
+  "$schema": "https://parksubeom.github.io/bumpist-design/schemas/theme/v0.json",
+  "id": "preflight",
+  "name": "Preflight",
+  "inputs": {
+    "primary": "#1F5EEA",
+    "accent": "#D92D3A",
+    "bg": "#FAFAFB",
+    "text": "#161A21",
+    "textMuted": "#5B6472",
+    "radius": 12,
+    "fontHeading": "Pretendard Variable, Inter, system-ui, sans-serif",
+    "fontBody": "Pretendard Variable, Inter, system-ui, sans-serif",
+    "motion": "150ms"
+  },
+  "modes": {
+    "light": {
+      "sys": {
+        "color": {
+          "bg": {
+            "$value": "#FAFAFB"
+          },
+          "surface": {
+            "$value": "#F1F3F5"
+          },
+          "surface-raised": {
+            "$value": "#FEFEFE"
+          },
+          "text": {
+            "$value": "#161A21"
+          },
+          "text-muted": {
+            "$value": "#5B6472"
+          },
+          "primary": {
+            "$value": "#1F5EEA"
+          },
+          "primary-fg": {
+            "$value": "#FBFCFF"
+          },
+          "accent": {
+            "$value": "#D92D3A"
+          },
+          "accent-fg": {
+            "$value": "#FFF8F8"
+          },
+          "focus-ring": {
+            "$value": "#1F5EEA"
+          },
+          "input": {
+            "$value": "#7E8794"
+          }
+        }
+      }
+    },
+    "dark": {
+      "sys": {
+        "color": {
+          "bg": {
+            "$value": "#0E1116"
+          },
+          "surface": {
+            "$value": "#161A21"
+          },
+          "surface-raised": {
+            "$value": "#1D222B"
+          },
+          "text": {
+            "$value": "#E8EBF0"
+          },
+          "text-muted": {
+            "$value": "#9AA3B2"
+          },
+          "primary": {
+            "$value": "#7AA2FF"
+          },
+          "primary-fg": {
+            "$value": "#0E1116"
+          },
+          "accent": {
+            "$value": "#FF7B82"
+          },
+          "accent-fg": {
+            "$value": "#0E1116"
+          },
+          "focus-ring": {
+            "$value": "#7AA2FF"
+          },
+          "input": {
+            "$value": "#5D6675"
+          }
+        }
+      }
+    }
+  },
+  "profiles": {
+    "consumer": {
+      "gap": "24px",
+      "section": "48px",
+      "baseViewport": 375
+    },
+    "workspace": {
+      "gap": "16px",
+      "section": "32px",
+      "rowHeight": "40px",
+      "baseViewport": 1280
+    }
+  },
+  "contrast": [
+    {
+      "mode": "light",
+      "fg": "text",
+      "bg": "bg",
+      "ratio": 16.72,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "fg": "text",
+      "bg": "surface",
+      "ratio": 15.68,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "fg": "text-muted",
+      "bg": "bg",
+      "ratio": 5.73,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "fg": "text-muted",
+      "bg": "surface",
+      "ratio": 5.38,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "fg": "primary-fg",
+      "bg": "primary",
+      "ratio": 5.32,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "fg": "accent-fg",
+      "bg": "accent",
+      "ratio": 4.57,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "fg": "positive",
+      "bg": "bg",
+      "ratio": 6.81,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "fg": "notice",
+      "bg": "bg",
+      "ratio": 5.95,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "fg": "negative",
+      "bg": "bg",
+      "ratio": 9.69,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "fg": "focus-ring",
+      "bg": "bg",
+      "ratio": 5.23,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "fg": "input",
+      "bg": "bg",
+      "ratio": 3.48,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "fg": "text",
+      "bg": "bg",
+      "ratio": 15.83,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "fg": "text",
+      "bg": "surface",
+      "ratio": 14.6,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "fg": "text-muted",
+      "bg": "bg",
+      "ratio": 7.43,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "fg": "text-muted",
+      "bg": "surface",
+      "ratio": 6.86,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "fg": "primary-fg",
+      "bg": "primary",
+      "ratio": 7.6,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "fg": "accent-fg",
+      "bg": "accent",
+      "ratio": 7.57,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "fg": "positive",
+      "bg": "bg",
+      "ratio": 9.49,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "fg": "notice",
+      "bg": "bg",
+      "ratio": 9.59,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "fg": "negative",
+      "bg": "bg",
+      "ratio": 14.57,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "fg": "focus-ring",
+      "bg": "bg",
+      "ratio": 7.6,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "fg": "input",
+      "bg": "bg",
+      "ratio": 3.26,
+      "pass": true
+    }
+  ]
+}
