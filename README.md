@@ -1,36 +1,114 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 쇼츠 프리플라이트
 
-## Getting Started
+**쇼츠 업로드 전 검사. 검은 화면, 소리 빠짐, 멈춘 화면.**
 
-First, run the development server:
+영상 파일을 넣으면 문제가 있는 구간을 초 단위로 알려 줘요. 검사는 브라우저 안에서 해요. 영상 파일은 서버로 올라가지 않아요.
+
+> **지금은 만드는 중이에요.** 아래 화면은 확정된 디자인 시안이에요. 시안 속 결과는 결함 4개를 일부러 넣은 60초 합성 영상을 시험용 검사 코드로 돌린 실제 결과예요.
+
+![쇼츠 프리플라이트 첫 화면 시안. 60초 영상의 타임라인에 문제 구간 4개가 번호로 표시되고, 아래 결과 목록에 검은 화면 10.0\~13.0초, 멈춘 화면 25.1\~28.0초, 소리 끊김 40.0\~43.0초, 소리 찢어짐 50.0\~50.6초가 '확인 필요'로 나온다](docs/images/hero.png)
+
+## 만드는 이유
+
+검은 화면이나 소리 빠짐을 올린 뒤에야 발견하면 영상을 다시 올려야 해요. 다시 올린 영상은 새 영상이라서 그동안 쌓인 조회수와 댓글이 넘어오지 않아요. 기계로 찾을 수 있는 문제를 업로드 전에 찾으려고 만들어요.
+
+## 쓰는 방법
+
+출시되면 이렇게 써요.
+
+1. 사이트를 열고 영상 파일을 화면에 끌어다 놓아요.
+2. 브라우저가 영상을 처음부터 끝까지 읽어요. 화면은 0.1초, 소리는 0.05초 단위로 봐요.
+3. 결과 목록에서 **확인 필요** 항목을 봐요. 항목마다 몇 초부터 몇 초까지인지 나와요.
+4. 편집 프로그램에서 그 구간을 고치고 다시 검사해요.
+
+## 검사 항목 6가지
+
+| 항목             | 찾는 것                                      | 기준                                                           |
+| ---------------- | -------------------------------------------- | -------------------------------------------------------------- |
+| 길이와 비율      | 3분이 넘는 영상, 세로나 정사각형이 아닌 화면 | 3분 이하, 세로 또는 정사각형                                   |
+| 오디오 트랙 없음 | 소리 트랙이 빠진 파일                        | 파일 안 오디오 트랙 0개                                        |
+| 검은 화면        | 2초 넘게 이어지는 검은 화면                  | 화면의 98% 이상이 어두운 상태가 2초 이상                       |
+| 멈춘 화면        | 2초 넘게 멈춘 화면                           | 0.1초 간격으로 비교해 바뀐 화소가 0.05% 이하인 상태가 2초 이상 |
+| 소리 끊김        | 2초 넘게 소리가 없는 구간                    | -60dB 아래가 2초 이상                                          |
+| 소리 찢어짐      | 최대치에 닿아 찢어진 소리                    | 최대치(0dBFS)에 닿은 샘플 1개 이상                             |
+
+- 길이와 비율은 YouTube 도움말([쇼츠 길이](https://support.google.com/youtube/answer/15424877), [업로드 규격](https://support.google.com/youtube/answer/10059070))을 따라요.
+- 검은 화면과 소리 끊김 기준은 ffmpeg의 `blackdetect`, `silencedetect` 필터 기본값과 같아요.
+- 멈춘 화면은 ffmpeg `freezedetect` 기본 기준(평균 차이 0.001 이하)으로 시험했을 때 H.264와 VP9 영상에서 놓쳤어요. 2초마다 들어간 키프레임에서 차이가 튀어 3초 멈춤이 2초보다 짧은 구간 둘로 쪼개졌어요. 그래서 바뀐 화소 비율로 판단해요.
+
+![검사 항목 6가지 시안. 항목마다 왼쪽에 시험 영상의 실제 프레임이나 파형, 가운데에 찾는 것, 오른쪽에 판단 기준이 있다](docs/images/checks.png)
+
+## 못 읽은 항목은 '검사 못 함'
+
+브라우저가 읽지 못한 항목은 통과로 표시하지 않아요. **검사 못 함**과 이유를 보여 줘요.
+
+시험에서 Firefox 142는 HEVC 영상을 읽지 못했어요. 그래도 소리 검사는 끝까지 돌아서 40.0\~43.0초 소리 끊김과 50.0\~51.0초 소리 찢어짐을 찾았어요.
+
+![HEVC 영상을 Firefox 142에서 검사한 결과. 길이와 비율은 통과, 화면 검사는 '검사 못 함', 소리 검사는 '확인 필요'로 나온다](docs/images/cannot-check.png)
+
+## 읽는 파일과 걸리는 시간
+
+검사기를 만들기 전에 한 시험(0일차 시험) 결과예요. 720×1280 크기의 60초 합성 영상을 Windows PC 1대에서 검사했어요. 시간은 기기와 파일에 따라 달라져요.
+
+| 브라우저 | 60초 영상 검사 시간 |
+| -------- | ------------------- |
+| Chrome   | 1.9~5.3초           |
+| Edge     | 2.3~3.1초           |
+| Firefox  | 5.9~8.3초           |
+
+- MP4, MOV, WebM 파일을 읽었어요.
+- H.264·VP9 영상과 AAC·Opus 소리는 Chrome, Edge, Firefox에서 모두 읽었어요.
+- HEVC 영상은 Chrome과 Edge만 읽었어요.
+- 휴대폰으로 찍은 실제 영상은 아직 시험하지 않았어요.
+- iPhone Safari와 Android Chrome도 아직 시험하지 않았어요.
+
+## 진행 상황
+
+- [x] 0일차 시험: 브라우저 안에서 영상을 읽고 문제를 찾는 코드 (합성 영상)
+- [x] 기획과 화면 디자인
+- [x] 프로젝트 세팅과 CI
+- [ ] v0: 한국어·일본어·영어 소개 페이지와 출시 알림 신청
+- [ ] v1: 검사기
+
+v0 소개 페이지의 휴대폰 시안이에요.
+
+<p>
+  <img src="docs/images/mobile.png" width="300" alt="휴대폰 화면 시안. 제목, 이메일 입력 칸, 출시 알림 받기 버튼, 검사 결과 타임라인이 세로로 이어진다">
+</p>
+
+## 개발 환경에서 실행하기
+
+필요한 것
+
+- Node.js 20.19 이상 또는 22.12 이상
+- pnpm 9 (`corepack enable`을 실행하면 package.json에 적힌 9.15.4를 써요)
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+git clone https://github.com/parksubeom/shorts-preflight.git
+cd shorts-preflight
+corepack enable
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+브라우저에서 http://localhost:3000 을 열면 `/ko`로 이동해요. 지금은 서비스 이름만 보이는 화면이에요. 일본어는 `/ja`, 영어는 `/en`이에요.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Supabase 설정이 없으면 `src/shared/api/preview`의 미리보기 데이터로 돌아요. Supabase에 연결하려면 `.env.example`을 `.env.local`로 복사하고 프로젝트 URL과 anon 키를 넣어요.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| 명령             | 하는 일         |
+| ---------------- | --------------- |
+| `pnpm dev`       | 개발 서버       |
+| `pnpm typecheck` | 타입 검사       |
+| `pnpm lint`      | oxlint와 ESLint |
+| `pnpm test`      | Vitest 테스트   |
+| `pnpm build`     | 운영 빌드       |
 
-## Learn More
+## 기술 스택
 
-To learn more about Next.js, take a look at the following resources:
+- Next.js 16 (App Router), TypeScript, Tailwind CSS 4
+- next-intl: 한국어, 일본어, 영어
+- Supabase: 출시 알림 신청 저장. 행 단위 보안(RLS)으로 본인 신청만 읽고 지울 수 있어요
+- 검사기(v1): 브라우저 내장 WebCodecs와 Mediabunny로 만들 예정이에요
+- CI: GitHub Actions ([bumpist-ship](https://github.com/parksubeom/bumpist-ship))
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+이 저장소는 [Bumpist](https://github.com/parksubeom/bumpist-agents)로 만들어요. Bumpist는 한 줄 아이디어를 기획, 디자인, Next.js 개발, 검사, 배포 순서로 진행하는 Claude Code 플러그인이에요. 기획서, 화면 설계, 결정 기록은 [`.bumpist/`](.bumpist) 폴더에 있어요.
